@@ -1,5 +1,5 @@
 import express from "express";
-import { hostname } from "os";
+import { hostname, freemem } from "os";
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const SERVER_ID = hostname();
@@ -24,6 +24,11 @@ app.get("/load", (_req, res) => {
         n += Math.sqrt(n + 1);
     }
     res.json({ done: true, servedBy: SERVER_ID });
+});
+app.get("/info", (_req, res) => {
+    res.json({ uptimeSeconds: Math.floor(process.uptime()),
+        freeMemory: (Math.round(freemem() / (1024 * 1024))),
+        servedBy: SERVER_ID });
 });
 // Anything else 404
 app.use((_req, res) => {

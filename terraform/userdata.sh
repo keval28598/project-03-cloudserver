@@ -10,7 +10,7 @@ cd /home/ec2-user/app
 
 # 3. Download the zipped application code from your S3 bucket
 # IMPORTANT: Replace the bucket name below with YOUR exact bucket name!
-aws s3 cp s3://keval-cloudserver-artifacts-123/app.zip .
+aws s3 cp s3://${s3_bucket_name}/app.zip .
 
 # 4. Unzip the code
 unzip app.zip
@@ -43,4 +43,3 @@ sleep 3
 systemctl status cloudserver --no-pager || true
 journalctl -u cloudserver -n 20 --no-pager || true
 curl -s http://localhost/health || true
-SCRIPT_EOF
